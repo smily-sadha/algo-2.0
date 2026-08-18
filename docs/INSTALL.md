@@ -1,5 +1,8 @@
 # Install and first run
 
+> For a gentler, step-by-step version of this — including how to log in to a
+> new account — see [../SETUP.md](../SETUP.md).
+
 ## 1. Find your MT5 data folder
 
 In MetaTrader 5: **File → Open Data Folder**. You land in something like
@@ -99,7 +102,7 @@ for your own analysis.
 | `InpLotMode` | `PS_LOT_FIXED` | `PS_LOT_BALANCE` reproduces the 0.05 → 1.00 ramp. |
 | `InpFixedLot` | 0.05 | Start lower than this when testing. |
 | `InpMaxLot` | 1.00 | Ceiling for balance-based sizing. |
-| `InpMaxSpreadPts` | 3 | The single most important guard. Do not raise it casually. |
+| `InpMaxSpreadPts` | 20 | The single most important guard. Do not raise it casually. |
 | `InpMaxTradesDay` | 0 | 0 is unlimited. The reference averaged ~1,540/day. |
 | `InpCooldownSec` | 0 | Pause after each close. Reference used none. |
 | `InpMinActionMs` | 250 | Throttle between order actions, protects against flooding. |
@@ -116,7 +119,7 @@ preflight prints it. Switch `InpSLMode` to `PS_SL_MIN_LEGAL` and re-read the
 break-even figure — it will be much higher.
 
 **No orders at all, no errors.** Check the spread guard. If your XAUUSD spread
-is 20 points and `InpMaxSpreadPts` is 3, the EA correctly refuses to arm. The
+is 27 points and `InpMaxSpreadPts` is 20, the EA correctly refuses to arm. The
 chart panel shows the live spread against the limit.
 
 **`INVALID_FILLING_MODE`.** The EA already retries across RETURN, IOC and FOK.

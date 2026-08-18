@@ -91,9 +91,13 @@ tools/analyze_report.py   reverse-engineer any MT5 history export
 tools/probe_execution.py  measure how a server fills a stop sitting on the entry
 reports/                  the source report
 docs/                     strategy notes and install guide
+SETUP.md                  step by step setup for a new user
 ```
 
 ## Quick start
+
+New here? Follow **[SETUP.md](SETUP.md)** instead — it covers logging in,
+installing, and the safe first run in detail. The short version:
 
 1. Copy `MQL5/Experts/PipStraddle` and `MQL5/Include/PipStraddle` into your
    terminal's data folder (see [docs/INSTALL.md](docs/INSTALL.md)).
