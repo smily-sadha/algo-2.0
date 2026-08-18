@@ -1,0 +1,45 @@
+; PipStraddle - execution probe for MetaQuotes-Demo XAUUSD.
+;
+; Purpose is NOT profit. It is to answer one question in a few dozen trades:
+; when a stop loss sitting at the entry triggers, does this server close at
+; the STOP price (like FusionMarkets-Demo did) or at the MARKET price?
+;
+; Read the "stop filled at the requested price" line in the session summary.
+;   near 100 pct -> same demo artefact the reference report was built on
+;   near 0 pct   -> real execution, and at this spread the geometry is dead
+;
+; Sized at 0.01 lot. Verified point value on this server is 1.00 USD per point
+; per 1.00 lot, so a market-filled stop-out at the median 27 pt spread costs
+; about 0.27 USD. Fifty of them is under 15 USD of demo money.
+;
+; MaxSpread is 35 because this server's XAUUSD spread runs a median of 27 pts
+; (p95 47). At the reference default of 20 the EA would arm only 6 pct of the
+; time and the probe would take days.
+InpEntryOffsetPts=18
+InpTakeProfitPts=15
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=0.01
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=0.01
+InpMaxSpreadPts=35
+InpMaxTradesDay=50
+InpCooldownSec=2
+InpMinActionMs=500
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpMagic=100115
+InpComment=PipStraddle probe
+InpLogLevel=3
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true

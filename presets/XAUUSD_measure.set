@@ -1,0 +1,31 @@
+; PipStraddle - measurement pass.
+; Sends nothing. Run this first and read the preflight block in the
+; Experts journal to learn your stops level, spread and break-even hit rate.
+InpEntryOffsetPts=18
+InpTakeProfitPts=15
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=0.01
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=0.01
+InpMaxSpreadPts=20
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=4.50
+InpSimSlippagePts=0.0
+InpMagic=425532
+InpComment=PipStraddle
+InpLogLevel=3
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=true
+InpShowPanel=true

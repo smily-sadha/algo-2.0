@@ -1,0 +1,3 @@
+openpyxl>=3.1
+MetaTrader5>=5.0   # optional, for --mt5 tick re-costing
+numpy>=1.24        # optional, for --mt5 tick re-costing

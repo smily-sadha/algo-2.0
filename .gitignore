@@ -1,0 +1,13 @@
+# Compiled MQL5 output
+*.ex5
+
+# Runtime output written by the EA
+MQL5/Files/*.log
+MQL5/Files/*.csv
+
+# Build artefacts
+build.log
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,51 @@
+; PipStraddle - TP1..TP4 ladder on MetaQuotes-Demo XAUUSD, 1.00 lot total.
+;
+; Four pending orders per side at the same trigger, 0.25 lot each, with
+; targets at 15 / 50 / 120 / 300 points. They fill together and the server
+; manages each target independently. Requires a HEDGING account - yours is.
+;
+; A full TP hit on all four pays 0.25 x (15 + 50 + 120 + 300) = 121.25 USD,
+; but that needs price to travel 300 points, which happens on roughly
+; 0.05 pct of entries. The realistic figure is the expected value:
+;
+;   this ladder            EV 0.4358 USD per trade
+;   single TP 200 pts      EV 0.6208 USD per trade   <- 42 pct better
+;
+; Measured over 1.35M ticks. Run it against MQDemo_XAUUSD_tp200.set and
+; compare the REAL net line in each session summary.
+InpTPCount=4
+InpTP1Pts=15
+InpTP1Share=25
+InpTP2Pts=50
+InpTP2Share=25
+InpTP3Pts=120
+InpTP3Share=25
+InpTP4Pts=300
+InpTP4Share=25
+InpMagic=100117
+InpComment=PipStraddle ladder
+InpEntryOffsetPts=18
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=1.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=1.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true

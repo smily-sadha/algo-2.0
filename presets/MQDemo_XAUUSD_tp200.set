@@ -1,0 +1,54 @@
+; PipStraddle - single distant take profit, MetaQuotes-Demo XAUUSD, 1.00 lot.
+;
+; The configuration the tick study actually favours. One target at 200
+; points, all the volume on it.
+;
+;   TP  15 pts   hit 1.342 pct   EV 0.2013 USD per trade
+;   TP  50 pts   hit 0.831 pct   EV 0.4155 USD per trade
+;   TP 120 pts   hit 0.451 pct   EV 0.5407 USD per trade
+;   TP 200 pts   hit 0.310 pct   EV 0.6208 USD per trade   <- peak
+;   TP 300 pts   hit 0.195 pct   EV 0.5858 USD per trade
+;
+; A hit pays 200 x 1.00 = 200.00 USD on 1.00 lot, against 15.00 USD at the
+; reference geometry. It hits about a quarter as often, which is still a
+; 3.1x improvement in expected value.
+;
+; Why aiming further wins: the losing branch costs 0.00 on this server, so
+; there is no penalty for holding out, and the distribution is heavy tailed.
+; Of entries that get above the entry price at all, a third reach +80 points.
+InpTPCount=1
+InpTP1Pts=200
+InpTP1Share=100
+InpTP2Pts=50
+InpTP2Share=0
+InpTP3Pts=120
+InpTP3Share=0
+InpTP4Pts=300
+InpTP4Share=0
+InpMagic=100118
+InpComment=PipStraddle tp200
+InpEntryOffsetPts=18
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=1.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=1.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true

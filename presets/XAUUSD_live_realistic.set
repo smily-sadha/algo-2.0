@@ -1,0 +1,31 @@
+; PipStraddle - for a broker that will not accept a zero distance stop.
+; Stop loss goes to the minimum legal distance, the session is limited to
+; the London/NY overlap, and the daily trade count is capped.
+InpEntryOffsetPts=18
+InpTakeProfitPts=30
+InpSLMode=1
+InpStopLossPts=0
+InpRepriceTolPts=8
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=0.01
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=0.10
+InpMaxSpreadPts=15
+InpMaxTradesDay=200
+InpCooldownSec=5
+InpMinActionMs=500
+InpHourStart=8
+InpHourEnd=17
+InpTradeMonday=true
+InpTradeFriday=false
+InpSimCommission=4.50
+InpSimSlippagePts=2.0
+InpMagic=425533
+InpComment=PipStraddle
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true

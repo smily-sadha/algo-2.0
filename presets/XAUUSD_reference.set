@@ -1,0 +1,31 @@
+; PipStraddle - the geometry measured from ReportHistory-425532.xlsx.
+; 18 pt legs, 15 pt target, stop loss on the entry price.
+; Volume is deliberately 0.01, not the 0.05-1.00 the source account used.
+InpEntryOffsetPts=18
+InpTakeProfitPts=15
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=0.01
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=1.00
+InpMaxSpreadPts=20
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=4.50
+InpSimSlippagePts=0.0
+InpMagic=425532
+InpComment=PipStraddle
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true

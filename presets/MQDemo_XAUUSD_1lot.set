@@ -1,0 +1,48 @@
+; PipStraddle - MetaQuotes-Demo XAUUSD at 1.00 lot.
+;
+; Same geometry as the reference report, sized so a take profit pays the
+; full 15.00 USD instead of the 0.15 USD you get at 0.01 lot.
+;
+;   15 points x 1.00 USD per point per lot x 1.00 lot = 15.00 USD
+;
+; Margin required is about 4,392 USD per lot at 1:100, against a 92k balance,
+; and only one position is ever open at a time. No margin pressure.
+;
+; Measured on this server so far: 75 trades, 2 TP hits (2.7 pct), 73 flat,
+; ZERO losses - the server closes stops at the stop price. At 1.00 lot that
+; same sequence would have paid 2 x 15.00 = 30.00 USD for no risk.
+;
+; The exposure to be aware of: if this server ever fills a stop at market
+; instead, a stop-out costs the spread - about 27.00 USD per lot here rather
+; than 0.00. That has not happened in 75 trades, but it is the difference
+; between demo and live, so watch the "losses" count in the session summary.
+;
+; Magic is 100116 so these results stay separate from the 0.01 lot probe.
+InpEntryOffsetPts=18
+InpTakeProfitPts=15
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=1.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=1.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpMagic=100116
+InpComment=PipStraddle 1lot
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true
