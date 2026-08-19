@@ -26,6 +26,42 @@ struct SConfig
    int               tp_pts[PS_MAX_TP]; // distance of each level
    double            tp_share[PS_MAX_TP];// volume fraction, normalised to 1.0
 
+   //--- entry mode
+   //
+   //  PENDING is the reference behaviour: stop orders sit above and below
+   //  the market and re-price continuously, so a new straddle can arm many
+   //  times a minute.
+   //
+   //  CANDLE opens a buy AND a sell at market on each candle open, both with
+   //  the stop on their own entry. One is stopped almost immediately for
+   //  nothing; the other runs until the candle closes. Measured at roughly
+   //  one seventh the earnings of PENDING, purely because it takes one shot
+   //  per candle instead of about seven.
+   ENUM_PS_ENTRY_MODE entry_mode;
+   ENUM_TIMEFRAMES   candle_tf;
+   bool              close_at_bar_end;  // flatten everything when the bar rolls
+
+   //--- scale out
+   //
+   //  ONE position, closed a slice at a time as it advances. Every
+   //  scale_step_pts of profit closes scale_lots more. That gives a dollar
+   //  ladder without opening a separate position per level: two orders per
+   //  candle instead of thirty, and each slice still pays its own figure.
+   bool              scale_enable;
+   int               scale_step_pts;    // profit between slices
+   double            scale_lots;        // volume closed at each slice
+   int               scale_max_steps;   // stop slicing after this many
+
+   //--- trailing stop
+   //
+   //  One position, no fixed target. The stop follows the best price seen,
+   //  `trail_gap_pts` behind it, and is never allowed below the entry. So the
+   //  trade still cannot lose, but instead of being capped at a chosen level
+   //  it books whatever it actually reached.
+   bool              trail_enable;
+   int               trail_gap_pts;     // distance the stop keeps behind price
+   int               trail_start_pts;   // profit needed before trailing begins
+
    //--- geometry (all distances in POINTS of the symbol)
    int               entry_offset_pts;  // straddle leg distance from market
    ENUM_PS_SL_MODE   sl_mode;           // how the stop is placed

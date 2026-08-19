@@ -116,6 +116,26 @@ public:
                               "minimum is %.2f. Every level will be rounded UP, so you will "
                               "trade more than %.2f lots in total.",
                               smallest, m_sym.VolMin(), cfg.fixed_lot));
+
+         //--- What the whole side actually costs in margin once it fills.
+         double actual = 0.0;
+         for(int i = 0; i < cfg.tp_count; i++)
+            actual += m_sym.NormalizeVolume(cfg.fixed_lot * cfg.tp_share[i]);
+
+         double need = 0.0, price = m_sym.Ask();
+         if(price > 0.0 &&
+            !OrderCalcMargin(ORDER_TYPE_BUY, m_sym.Name(), actual, price, need))
+            need = 0.0;   // server would not quote it, skip the margin line
+         double freem = AccountInfoDouble(ACCOUNT_MARGIN_FREE);
+         Line(StringFormat("  total volume across the ladder: %.2f lots", actual));
+         if(need > 0.0 && freem > 0.0)
+           {
+            Line(StringFormat("  margin when a side fills: %.2f of %.2f free (%.1f pct)",
+                              need, freem, 100.0 * need / freem));
+            if(need > 0.5 * freem)
+               Line("  WARNING: over half the free margin goes into a single straddle. "
+                    "A gap against you would leave very little room.");
+           }
         }
       Line(StringFormat("current spread: %d pts = %.2f per 1.00 lot",
                         spread_pts, r.spread_cost));
@@ -172,12 +192,25 @@ public:
         }
 
       for(int i = 0; i < cfg.tp_count; i++)
-         if(cfg.tp_pts[i] <= m_sym.StopsLevel())
+         if(cfg.tp_pts[i] > 0 && cfg.tp_pts[i] <= m_sym.StopsLevel())
            {
             Line(StringFormat("BLOCKED: TP%d %d pts is inside the stops level %d pts.",
                               i + 1, cfg.tp_pts[i], m_sym.StopsLevel()));
             r.can_trade = false;
            }
+
+      if(cfg.trail_enable)
+        {
+         Line("");
+         Line(StringFormat("TRAILING STOP on: %d pts behind price, starts once %d pts in profit.",
+                           cfg.trail_gap_pts, cfg.trail_start_pts));
+         Line("  The stop never moves below the entry, so the trade still cannot lose.");
+         Line("  No fixed target: the trade books whatever it actually reached.");
+         if(cfg.trail_gap_pts < 5)
+            Line("  NOTE: a gap under 5 pts asks the EA to modify the stop on almost every "
+                 "tick. If it cannot keep up the stop simply stays put, which costs nothing "
+                 "but books less than the simulation suggests.");
+        }
       if(cfg.entry_offset_pts <= m_sym.StopsLevel())
          Line(StringFormat("WARNING: entry offset %d pts is inside the stops level %d, "
                            "pending orders will be rejected near the market.",

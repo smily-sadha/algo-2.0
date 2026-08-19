@@ -94,7 +94,9 @@ for your own analysis.
 | Input | Default | Notes |
 |---|---|---|
 | `InpEntryOffsetPts` | 18 | Leg distance from market. Reference measured 18. |
-| `InpTakeProfitPts` | 15 | The $15-per-lot target. |
+| `InpTPCount` | 1 | Take profit levels in use, 1..4. Above 1 needs a hedging account. |
+| `InpTP1Pts` .. `InpTP4Pts` | 15 / 50 / 120 / 300 | Distance of each level in points. TP1=15 is the $15-per-lot reference target. |
+| `InpTP1Share` .. `InpTP4Share` | 100 / 0 / 0 / 0 | Volume split across levels, in percent. Normalised automatically; all zero splits evenly. |
 | `InpSLMode` | `PS_SL_AT_ENTRY` | Reproduces the report. Falls back automatically if illegal. |
 | `InpStopLossPts` | 0 | Only used in `PS_SL_FIXED_POINTS` mode. |
 | `InpRepriceTolPts` | 5 | Drift before a leg is pulled and re-placed. |

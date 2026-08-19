@@ -218,6 +218,112 @@ decide whether it works are all exposed as inputs:
   REAL column of the shutdown ledger, so you can see the true result even on a
   zero-commission demo.
 
+## Take profit ladders cannot win here
+
+Measured over 2.37M ticks of MetaQuotes-Demo XAUUSD with the real entry rule
+(41,187 simulated fills). Expected value per trade at 1.00 lot:
+
+```
+TP   5 pts : hit 1.901%   EV $0.0951
+TP  10 pts : hit 1.612%   EV $0.1612
+TP  15 pts : hit 1.418%   EV $0.2127     <- the reference target
+TP  30 pts : hit 1.127%   EV $0.3380
+TP  50 pts : hit 0.901%   EV $0.4504
+TP  80 pts : hit 0.682%   EV $0.5458
+TP 120 pts : hit 0.505%   EV $0.6060
+TP 200 pts : hit 0.350%   EV $0.6992
+TP 300 pts : hit 0.248%   EV $0.7430
+```
+
+Ladders against single targets:
+
+| Configuration | EV per trade |
+|---|---:|
+| single TP 15 (reference) | $0.2127 |
+| 6 levels (5,10,15,30,50,80) | $0.3005 |
+| 4 levels (15,50,120,300) | $0.5030 |
+| single TP 200 | $0.6992 |
+
+### Why no ladder can ever win
+
+A ladder's expected value is a weighted average of its levels:
+
+```
+EV_ladder = SUM( share_i * EV_i )   with SUM(share_i) = 1
+          <= max(EV_i)
+```
+
+An average cannot exceed its largest element, so a ladder can only dilute
+toward the best single level, never beat it. This is arithmetic, not a
+backtest artefact.
+
+In a conventional strategy a ladder still earns its keep, because banking TP1
+lets you pull the stop to breakeven and convert a loser into a scratch. That
+is real risk reduction. Here the stop is already at breakeven on the first
+tick - 752 live trades, zero losses - so there is no risk left for TP1 to
+remove. Banking early only truncates the tail, and the tail carries the
+entire expectancy: of entries that get above the entry price at all, about a
+third reach +80 points.
+
+### Caveat on the far end
+
+The EV curve is a broad plateau from roughly 120 to 330 points, and the tail
+samples thin out fast - TP 300 rests on about 100 observed hits. Treat
+120-200 points as the robust choice rather than chasing the exact peak.
+
+## Is there an edge in single-candle open/close?
+
+`tools/edge_search.py` answers this properly. It tests ~140 rules built from a
+finished candle (body direction, body/range, close position in range, wick
+shares, range vs its own recent average, consecutive same-direction runs)
+against the next candle's open-to-close move, on M5/M15/M30/H1.
+
+Three guards, because a naive search will always find something:
+
+1. **t-statistic** on every result, so small edges on small samples are visible
+   as noise.
+2. **Split-half validation.** Rules are ranked on the first half and then
+   re-measured on the second half, which they were not selected on.
+3. **Spread comparison.** An edge below the round-trip cost is not tradeable
+   however clean it looks.
+
+### Two biases found and removed along the way
+
+**Trade-selection lookahead.** A first pass at "break the previous candle's
+high/low, exit at close" showed +109 pts net on H1. It was counting only the
+candles that touched one side, silently discarding the 101 candles that
+touched both - which cannot be known in advance. Re-run by walking M1 bars in
+order to find which side broke first:
+
+```
+H1  703 trades   gross -31.38 pts   net -57.38   win rate 48.4%
+M15 2845 trades  gross  +3.93 pts   net -22.07   win rate 49.0%
+```
+
+**Feature lookahead.** `np.convolve(x, ones/n, "same")` centres the window and
+therefore averages future bars. A "range vs 20-average" feature built that way
+produced an apparently robust M30 rule that survived split-half validation and
+cleared the spread. Rebuilt with a strictly trailing average, the rule vanished
+completely. Every rolling figure in the tool is now trailing-only.
+
+### Result
+
+No rule survives. Nothing holds its sign out-of-sample while also clearing the
+spread. The closest candidate is H1 upper-wick-share in [0.17, 0.29): in-sample
++30.36 pts at t=+3.43, out-of-sample +44.32 pts - but at t=+1.55, which is
+indistinguishable from chance once ~140 rules have been tried.
+
+This is consistent with everything else measured here. The straddle entry's win
+rates matched a driftless random walk to within noise; candle direction predicts
+the next candle 48-50 percent of the time on every timeframe. Gold's short-term
+direction carries no information that a single candle exposes.
+
+### Caveat on the sample
+
+The 20,000 M30 candles run from 2024-11 to 2026-08, during which gold rose 66
+percent. That is one regime. Even a rule that had survived could not be called
+validated without a bear market and a range to test it against.
+
 ## Where to take it next
 
 If the preflight says your broker allows a zero-distance stop *and* your spread

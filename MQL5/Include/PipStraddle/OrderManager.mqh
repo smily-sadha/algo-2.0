@@ -170,9 +170,106 @@ public:
      }
 
    //+---------------------------------------------------------------+
+   //| Move a live position's stop loss. Keeps the take profit as is. |
+   //+---------------------------------------------------------------+
+   bool              ModifyStop(const ulong ticket, const double new_sl)
+     {
+      if(!PositionSelectByTicket(ticket)) return(false);
+
+      MqlTradeRequest req;
+      MqlTradeResult  res;
+      ZeroMemory(req);
+      req.action   = TRADE_ACTION_SLTP;
+      req.symbol   = m_sym.Name();
+      req.magic    = m_magic;
+      req.position = ticket;
+      req.sl       = m_sym.NormalizePrice(new_sl);
+      req.tp       = PositionGetDouble(POSITION_TP);
+
+      if(Send(req, res)) return(true);
+
+      //--- FROZEN and INVALID_STOPS just mean price is too close right now;
+      //--- the next tick will try again. Not worth a warning per tick.
+      if(res.retcode != TRADE_RETCODE_FROZEN &&
+         res.retcode != TRADE_RETCODE_INVALID_STOPS &&
+         res.retcode != TRADE_RETCODE_NO_CHANGES)
+         m_log.Debug(StringFormat("trail #%I64u -> %s", ticket,
+                                  PsRetcodeText(res.retcode)));
+      return(false);
+     }
+
+   //+---------------------------------------------------------------+
+   //| Open a position at market. Returns the deal ticket or 0.      |
+   //|                                                                |
+   //| The stop is requested at the price we asked for. If the fill   |
+   //| slips, PinStopToEntry on the next tick corrects it to the      |
+   //| actual open price so the zero-risk property stays exact.       |
+   //+---------------------------------------------------------------+
+   ulong             OpenMarket(const ENUM_ORDER_TYPE type, const double volume,
+                                const double sl, const double tp)
+     {
+      MqlTradeRequest req;
+      MqlTradeResult  res;
+      ZeroMemory(req);
+
+      req.action       = TRADE_ACTION_DEAL;
+      req.symbol       = m_sym.Name();
+      req.magic        = m_magic;
+      req.volume       = volume;
+      req.type         = type;
+      req.price        = (type == ORDER_TYPE_BUY ? m_sym.Ask() : m_sym.Bid());
+      req.sl           = (sl > 0.0 ? m_sym.NormalizePrice(sl) : 0.0);
+      req.tp           = (tp > 0.0 ? m_sym.NormalizePrice(tp) : 0.0);
+      req.deviation    = 20;
+      req.type_filling = m_fill_ladder[m_fill_index];
+      req.comment      = m_comment;
+
+      for(int attempt = 0; attempt < 3; attempt++)
+        {
+         if(Send(req, res))
+           {
+            m_log.Debug(StringFormat("opened %s %.2f @ %s sl=%s tp=%s",
+                                     EnumToString(type), volume,
+                                     DoubleToString(req.price, m_sym.Digits()),
+                                     DoubleToString(req.sl,    m_sym.Digits()),
+                                     DoubleToString(req.tp,    m_sym.Digits())));
+            return(res.deal);
+           }
+         if(res.retcode == TRADE_RETCODE_INVALID_FILL && attempt < 2)
+           {
+            m_fill_index     = (m_fill_index + 1) % 3;
+            req.type_filling = m_fill_ladder[m_fill_index];
+            continue;
+           }
+         if(res.retcode == TRADE_RETCODE_PRICE_CHANGED ||
+            res.retcode == TRADE_RETCODE_REQUOTE)
+           {
+            req.price = (type == ORDER_TYPE_BUY ? m_sym.Ask() : m_sym.Bid());
+            if(sl > 0.0) req.sl = m_sym.NormalizePrice(req.price);
+            continue;
+           }
+         m_log.Warn(StringFormat("open %s rejected: %s", EnumToString(type),
+                                 PsRetcodeText(res.retcode)));
+         return(0);
+        }
+      return(0);
+     }
+
+   //--- Close every position we own. Returns how many were closed.
+   int               CloseAllPositions(void)
+     {
+      ulong t[];
+      int n = CollectPositions(t);
+      int closed = 0;
+      for(int i = 0; i < n; i++)
+         if(ClosePosition(t[i])) closed++;
+      return(closed);
+     }
+
+   //+---------------------------------------------------------------+
    //| Close a live position at market.                              |
    //+---------------------------------------------------------------+
-   bool              ClosePosition(const ulong ticket)
+   bool              ClosePosition(const ulong ticket, const double volume = 0.0)
      {
       if(!PositionSelectByTicket(ticket)) return(true);
 
@@ -185,7 +282,10 @@ public:
       req.symbol       = m_sym.Name();
       req.magic        = m_magic;
       req.position     = ticket;
-      req.volume       = PositionGetDouble(POSITION_VOLUME);
+      //--- volume 0 means the whole position; anything smaller is a
+      //--- partial close, which is how the scale-out ladder is served.
+      double have      = PositionGetDouble(POSITION_VOLUME);
+      req.volume       = (volume > 0.0 && volume < have ? volume : have);
       req.type         = (ptype == POSITION_TYPE_BUY ? ORDER_TYPE_SELL : ORDER_TYPE_BUY);
       req.price        = (ptype == POSITION_TYPE_BUY ? m_sym.Bid() : m_sym.Ask());
       req.deviation    = 20;

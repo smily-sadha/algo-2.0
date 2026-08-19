@@ -7,7 +7,7 @@
 
 #define PS_VERSION   "1.0.0"
 #define PS_TAG       "PipStraddle"
-#define PS_MAX_TP    4          // take profit ladder levels
+#define PS_MAX_TP    15         // take profit ladder levels
 
 //--- Where the protective stop sits relative to the trigger price.
 enum ENUM_PS_SL_MODE
@@ -22,6 +22,13 @@ enum ENUM_PS_LOT_MODE
   {
    PS_LOT_FIXED   = 0, // Fixed lot size
    PS_LOT_BALANCE = 1  // Lots per balance unit (compounding)
+  };
+
+//--- How positions are entered.
+enum ENUM_PS_ENTRY_MODE
+  {
+   PS_ENTRY_PENDING = 0, // Continuous: stop orders above and below the market
+   PS_ENTRY_CANDLE  = 1  // Once per candle: buy AND sell at market on the open
   };
 
 enum ENUM_PS_LOG_LEVEL

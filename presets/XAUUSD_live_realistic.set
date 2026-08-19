@@ -2,7 +2,15 @@
 ; Stop loss goes to the minimum legal distance, the session is limited to
 ; the London/NY overlap, and the daily trade count is capped.
 InpEntryOffsetPts=18
-InpTakeProfitPts=30
+InpTPCount=1
+InpTP1Pts=30
+InpTP1Share=100
+InpTP2Pts=50
+InpTP2Share=0
+InpTP3Pts=120
+InpTP3Share=0
+InpTP4Pts=300
+InpTP4Share=0
 InpSLMode=1
 InpStopLossPts=0
 InpRepriceTolPts=8
@@ -29,3 +37,19 @@ InpLogToFile=true
 InpWriteCsv=true
 InpDryRun=false
 InpShowPanel=true
+; --- filled in so loading this preset fully defines every input ---
+InpTPStepPts=0
+InpTP5Pts=80
+InpTP5Share=0
+InpTP6Pts=200
+InpTP6Share=0
+InpTrailEnable=false
+InpTrailGapPts=12
+InpTrailStartPts=0
+InpEntryMode=0
+InpCandleTF=1
+InpCloseAtBarEnd=false
+InpScaleOutEnable=false
+InpScaleOutStepPts=1
+InpScaleOutLots=1.00
+InpScaleOutMaxSteps=15

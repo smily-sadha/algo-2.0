@@ -2,7 +2,15 @@
 ; Sends nothing. Run this first and read the preflight block in the
 ; Experts journal to learn your stops level, spread and break-even hit rate.
 InpEntryOffsetPts=18
-InpTakeProfitPts=15
+InpTPCount=1
+InpTP1Pts=15
+InpTP1Share=100
+InpTP2Pts=50
+InpTP2Share=0
+InpTP3Pts=120
+InpTP3Share=0
+InpTP4Pts=300
+InpTP4Share=0
 InpSLMode=0
 InpStopLossPts=0
 InpRepriceTolPts=5
@@ -29,3 +37,19 @@ InpLogToFile=true
 InpWriteCsv=true
 InpDryRun=true
 InpShowPanel=true
+; --- filled in so loading this preset fully defines every input ---
+InpTPStepPts=0
+InpTP5Pts=80
+InpTP5Share=0
+InpTP6Pts=200
+InpTP6Share=0
+InpTrailEnable=false
+InpTrailGapPts=12
+InpTrailStartPts=0
+InpEntryMode=0
+InpCandleTF=1
+InpCloseAtBarEnd=false
+InpScaleOutEnable=false
+InpScaleOutStepPts=1
+InpScaleOutLots=1.00
+InpScaleOutMaxSteps=15

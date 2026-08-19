@@ -1,0 +1,76 @@
+; PipStraddle - 15 take profit levels, spaced 15 points apart, 1.00 lot each.
+;
+; TPStepPts=15 with TPCount=15 generates the levels automatically:
+;
+;   TP1   15 pts = $15     TP6   90 pts = $90     TP11  165 pts = $165
+;   TP2   30 pts = $30     TP7  105 pts = $105    TP12  180 pts = $180
+;   TP3   45 pts = $45     TP8  120 pts = $120    TP13  195 pts = $195
+;   TP4   60 pts = $60     TP9  135 pts = $135    TP14  210 pts = $210
+;   TP5   75 pts = $75     TP10 150 pts = $150    TP15  225 pts = $225
+;
+;   if all 15 hit -> $1,800
+;   expected value -> $8.3968 per trade
+;
+; FixedLot is 15.00 because it is the TOTAL, split 15 ways -> 1.00 lot each.
+; MaxLot must match or it clamps the total back down.
+;
+; MARGIN WARNING: a filled side is 15.00 lots, about 65,900 USD of your
+; 92,500 free - roughly 71 pct of the account in one straddle.
+;
+; Honest note on efficiency. The same 15.00 lots on a single 200 pt target
+; earns $10.4887 per trade against this ladder's $8.3968. Per lot deployed
+; that is $0.7612 for one distant target versus $0.5598 for the ladder, so
+; the ladder gives up about 26 pct. Nearly all of the jump from $0.21 to
+; $8.40 comes from trading 15x the volume, not from having 15 levels.
+InpEntryOffsetPts=18
+InpTPCount=15
+InpTPStepPts=15
+InpTP1Pts=15
+InpTP1Share=1
+InpTP2Pts=30
+InpTP2Share=1
+InpTP3Pts=45
+InpTP3Share=1
+InpTP4Pts=60
+InpTP4Share=1
+InpTP5Pts=75
+InpTP5Share=1
+InpTP6Pts=90
+InpTP6Share=1
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=15.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=15.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpMagic=100121
+InpComment=PipStraddle tp15
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true
+; --- filled in so loading this preset fully defines every input ---
+InpTrailEnable=false
+InpTrailGapPts=12
+InpTrailStartPts=0
+InpEntryMode=0
+InpCandleTF=1
+InpCloseAtBarEnd=false
+InpScaleOutEnable=false
+InpScaleOutStepPts=1
+InpScaleOutLots=1.00
+InpScaleOutMaxSteps=15

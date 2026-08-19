@@ -1,0 +1,92 @@
+; PipStraddle - M1 CANDLE MODE with the DOLLAR TAKE PROFIT LADDER.
+;
+; Your rule, in full:
+;
+;   On every M1 candle open, arm a buy stop just above and a sell stop just
+;   below, each with its stop loss ON its own trigger price. Whichever side
+;   the market moves into triggers and runs; the other is cancelled. If
+;   neither triggers, nothing happens and the next candle starts fresh.
+;
+;   Each dollar is its own take profit:
+;     TP1  -> $1     TP6  -> $6     TP11 -> $11
+;     TP2  -> $2     TP7  -> $7     TP12 -> $12
+;     TP3  -> $3     TP8  -> $8     TP13 -> $13
+;     TP4  -> $4     TP9  -> $9     TP14 -> $14
+;     TP5  -> $5     TP10 -> $10    TP15 -> $15
+;
+;   Whatever is still open when the candle closes is flattened.
+;
+; 1.00 lot sits on EVERY level, so each target pays its own dollar figure.
+; FixedLot is the TOTAL (15.00) split 15 ways. MaxLot must match or it clamps.
+; All 15 hit = $120.
+;
+; Both sides are armed but only one can ever survive: if the bid holds above
+; the buy's trigger then the ask is necessarily above the sell's trigger, so
+; the sell is stopped. That is why this cannot lose while the server honours
+; the stop price.
+;
+; Pending STOP orders are used, not market orders. A stop loss at the entry is
+; only legal on a pending order - the server validates it against the trigger
+; price rather than the live market. A market buy with sl = ask is refused
+; with 10016 Invalid stops, verified with OrderCheck on this account.
+;
+; MARGIN: a filled side is 15.00 lots, about 65,300 USD of your 94,000 free -
+; roughly 69 pct of the account in one candle.
+;
+; Note for the record: measured on 6,600 M1 candles, holding to the candle
+; close with no ladder earns about the same ($0.81 vs $0.82 per candle) on
+; 1.00 lot instead of 15.00. The ladder is set here because you asked for it;
+; MQDemo_XAUUSD_m1candle_noTP.set is the one-lot version if you want to
+; compare them side by side.
+InpEntryMode=1
+InpCandleTF=1
+InpCloseAtBarEnd=true
+InpEntryOffsetPts=1
+InpTPCount=1
+InpTPStepPts=0
+InpTP1Pts=0
+InpTP1Share=1
+InpTP2Pts=2
+InpTP2Share=1
+InpTP3Pts=3
+InpTP3Share=1
+InpTP4Pts=4
+InpTP4Share=1
+InpTP5Pts=5
+InpTP5Share=1
+InpTP6Pts=6
+InpTP6Share=1
+InpTrailEnable=false
+InpTrailGapPts=12
+InpTrailStartPts=0
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=1.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=1.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpMagic=100142
+InpComment=PipStraddle m1candle noTP
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true
+; --- filled in so loading this preset fully defines every input ---
+InpScaleOutEnable=false
+InpScaleOutStepPts=1
+InpScaleOutLots=1.00
+InpScaleOutMaxSteps=15

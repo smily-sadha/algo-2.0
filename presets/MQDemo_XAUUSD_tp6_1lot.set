@@ -1,0 +1,74 @@
+; PipStraddle - six TP levels, 1.00 LOT ON EACH LEVEL.
+;
+; Same six targets as MQDemo_XAUUSD_tp6.set, but sized so every level carries
+; a full 1.00 lot instead of a 0.16 slice. That makes each target pay its face
+; value, which is what you were expecting from the 15 dollar target:
+;
+;   TP1   5 pts  1.00 lot ->   $5.00
+;   TP2  10 pts  1.00 lot ->  $10.00
+;   TP3  15 pts  1.00 lot ->  $15.00   <- the 15 dollar target, full size
+;   TP4  30 pts  1.00 lot ->  $30.00
+;   TP5  50 pts  1.00 lot ->  $50.00
+;   TP6  80 pts  1.00 lot ->  $80.00
+;                     all six hit ->  $190.00
+;
+; FixedLot is 6.00 because it is the TOTAL, split six ways. MaxLot must be
+; raised to match, otherwise it clamps the total back down to 1.00.
+;
+; Shares are all set to 1, and the EA normalises them, so each level gets
+; exactly one sixth and rounds to a clean 1.00 lot.
+;
+; Margin when a side fills: 6.00 lots = about 26,340 USD of your 92,395 free.
+; Roughly 28 pct of the account committed on every straddle. Fine on a demo.
+InpEntryOffsetPts=18
+InpTPCount=6
+InpTP1Pts=5
+InpTP1Share=1
+InpTP2Pts=10
+InpTP2Share=1
+InpTP3Pts=15
+InpTP3Share=1
+InpTP4Pts=30
+InpTP4Share=1
+InpTP5Pts=50
+InpTP5Share=1
+InpTP6Pts=80
+InpTP6Share=1
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=6.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=6.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpMagic=100120
+InpComment=PipStraddle tp6 1lot
+InpLogLevel=2
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true
+; --- filled in so loading this preset fully defines every input ---
+InpTPStepPts=0
+InpTrailEnable=false
+InpTrailGapPts=12
+InpTrailStartPts=0
+InpEntryMode=0
+InpCandleTF=1
+InpCloseAtBarEnd=false
+InpScaleOutEnable=false
+InpScaleOutStepPts=1
+InpScaleOutLots=1.00
+InpScaleOutMaxSteps=15

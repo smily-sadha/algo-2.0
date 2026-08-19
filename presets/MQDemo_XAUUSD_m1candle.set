@@ -1,0 +1,92 @@
+; PipStraddle - M1 CANDLE, TWO ORDERS ONLY, dollar ladder by scale-out.
+;
+; EXACTLY TWO ORDERS PER CANDLE:
+;   one buy stop just above the market, one sell stop just below.
+;   Both carry a stop loss ON their own trigger price.
+;
+; Whichever side the market moves into triggers and becomes ONE position of
+; 15.00 lots. The other order is cancelled at once. If neither triggers,
+; nothing happens and the next candle starts fresh.
+;
+; The surviving position is then SLICED as it advances - it is never
+; re-opened, never split into separate trades:
+;
+;   +1 USD  -> close 1.00 lot -> $1      +9 USD  -> close 1.00 lot -> $9
+;   +2 USD  -> close 1.00 lot -> $2      +10 USD -> close 1.00 lot -> $10
+;   +3 USD  -> close 1.00 lot -> $3      +11 USD -> close 1.00 lot -> $11
+;   +4 USD  -> close 1.00 lot -> $4      +12 USD -> close 1.00 lot -> $12
+;   +5 USD  -> close 1.00 lot -> $5      +13 USD -> close 1.00 lot -> $13
+;   +6 USD  -> close 1.00 lot -> $6      +14 USD -> close 1.00 lot -> $14
+;   +7 USD  -> close 1.00 lot -> $7      +15 USD -> close 1.00 lot -> $15
+;   +8 USD  -> close 1.00 lot -> $8
+;                                        all fifteen slices = $120
+;
+; Whatever is still open when the M1 candle closes is flattened, so a trade
+; lives at most one minute.
+;
+; WHY TWO ORDERS AND NOT THIRTY: a take profit ladder needs one pending order
+; per level, which was 15 per side. Slicing one position gives the same dollar
+; steps from a single trade.
+;
+; WHY STOP ORDERS AND NOT MARKET ORDERS: a stop loss sitting at the entry is
+; only legal on a pending order. The server validates a pending order's stop
+; against its own trigger price, but a market order's stop against the live
+; market - where a stop at the entry is on the wrong side of the spread.
+; A market buy with sl = ask is refused 10016 Invalid stops, verified with
+; OrderCheck on this account.
+;
+; Both sides can never survive: if the bid holds above the buy's trigger then
+; the ask is necessarily above the sell's trigger, so the sell is stopped.
+;
+; MARGIN: a filled side is 15.00 lots, about 65,300 USD of 94,000 free (69 pct).
+InpEntryMode=1
+InpCandleTF=1
+InpCloseAtBarEnd=true
+InpEntryOffsetPts=1
+InpTPCount=1
+InpTPStepPts=0
+InpTP1Pts=0
+InpTP1Share=100
+InpTP2Pts=50
+InpTP2Share=0
+InpTP3Pts=120
+InpTP3Share=0
+InpTP4Pts=300
+InpTP4Share=0
+InpTP5Pts=80
+InpTP5Share=0
+InpTP6Pts=200
+InpTP6Share=0
+InpScaleOutEnable=true
+InpScaleOutStepPts=1
+InpScaleOutLots=1.00
+InpScaleOutMaxSteps=15
+InpTrailEnable=false
+InpTrailGapPts=12
+InpTrailStartPts=0
+InpSLMode=0
+InpStopLossPts=0
+InpRepriceTolPts=5
+InpAutoScalePts=true
+InpLotMode=0
+InpFixedLot=15.00
+InpLotPerBalance=0.01
+InpBalanceStep=100.0
+InpMaxLot=15.00
+InpMaxSpreadPts=35
+InpMaxTradesDay=0
+InpCooldownSec=0
+InpMinActionMs=250
+InpHourStart=0
+InpHourEnd=0
+InpTradeMonday=true
+InpTradeFriday=true
+InpSimCommission=0.0
+InpSimSlippagePts=0.0
+InpMagic=100141
+InpComment=PipStraddle m1candle
+InpLogLevel=3
+InpLogToFile=true
+InpWriteCsv=true
+InpDryRun=false
+InpShowPanel=true
